@@ -8,6 +8,8 @@
   },
   "scripts": {
     "create-day": "tsx scripts/create-day.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "watch": "tsx scripts/watch.ts",
     "typecheck": "tsc --noEmit",
     "typecheck:watch": "tsc --noEmit --watch"
@@ -15,6 +17,7 @@
   "devDependencies": {
     "@types/node": "^22.20.7",
     "nodemon": "^3.1.14",
+    "prettier": "^3.10.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }

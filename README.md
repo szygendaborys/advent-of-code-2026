@@ -38,3 +38,12 @@ Execution uses `tsx`; type checking runs separately:
 pnpm typecheck        # Check all days and scripts
 pnpm typecheck:watch  # Keep checking as you edit (in another terminal)
 ```
+
+Cursor is configured to format on save using Prettier. Install the recommended
+**Prettier - Code formatter** extension (`esbenp.prettier-vscode`) in Cursor.
+Formatting uses the repo's local Prettier version and `.prettierrc.json` settings.
+
+```sh
+pnpm format        # Format the repo
+pnpm format:check  # Check formatting without changing files
+```
