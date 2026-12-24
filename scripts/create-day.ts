@@ -25,4 +25,5 @@ try {
 }
 
 writeFileSync(join(dayDirectory, "index.ts"), "", { flag: "wx" });
+writeFileSync(join(dayDirectory, "input.ts"), "", { flag: "wx" });
 console.log(`Created days/${day}/index.ts\nRun: pnpm watch days/${day}`);
