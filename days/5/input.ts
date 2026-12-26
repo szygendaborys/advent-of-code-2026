@@ -9,3 +9,5 @@ export const input = [
   "[1->9]",
   "[/3]",
 ];
+
+export const test = ["[9]", "[*9]", "[/2]", "[1->9]", "[oct]", "[bksp]"];

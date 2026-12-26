@@ -1,51 +1,31 @@
-import { start } from "repl";
 import { Button } from "./buttons/button.ts";
 import { ButtonsRegistry } from "./buttons/index.ts";
-import { NumericButton } from "./buttons/numeric.button.ts";
 import { input } from "./input.ts";
 
-class Display {
-  private counter: number = 0;
-
-  constructor(private readonly inputs: string[]) {}
-}
-
 function main(inputs: string[]) {
-  const buttons = getButtons(inputs);
-  const flyweight: { startingButtons: Button[]; otherButtons: Button[] } = {
-    startingButtons: [],
-    otherButtons: [],
-  };
-
-  const { startingButtons, otherButtons } = buttons.reduce((acc, cur) => {
-    if (cur.isStarting) {
-      acc.startingButtons.push(cur);
-    } else {
-      acc.otherButtons.push(cur);
-    }
-
-    return acc;
-  }, flyweight);
-
-  const pool = [...startingButtons, ...otherButtons];
+  const pool = getButtons(inputs);
   const seen = new Set<number>([0]); // 0 - no numbers pushed
 
   function record(counter: number, button: Button): number {
+    console.log(`Modifying ${counter} with ${button.toString()}`);
     counter = button.modify(counter);
     seen.add(counter);
 
     return counter;
   }
 
-  for (const startingButton of startingButtons) {
+  console.log(`Pool of buttons: ${pool.toString()}`);
+
+  for (const startingButton of pool) {
     let counter = 0;
 
     counter = record(counter, startingButton);
+    console.log(`First Iter: ${counter}`);
 
-    for (let i = 0; i < pool.length, i++;) {
-      const option = pool[i];
-
-      counter = record(counter, option);
+    for (const option of pool) {
+      let secondCounter = counter;
+      secondCounter = record(secondCounter, option);
+      console.log(`Second Iter: ${secondCounter}`);
 
       /**
        * Iterate twice because:
@@ -53,13 +33,16 @@ function main(inputs: string[]) {
        * 2nd push - first option
        * 3rd push - second option (at most)
        */
-      for (let j = 0; j < pool.length, i++;) {
-        const secondOption = pool[j];
-
-        counter = record(counter, secondOption);
+      for (const secondOption of pool) {
+        let thirdCounter = secondCounter;
+        thirdCounter = record(thirdCounter, secondOption);
+        console.log(`Third Iter: ${thirdCounter}`);
       }
     }
   }
+
+  const sum = Array.from(seen).reduce((acc, cur) => acc + cur, 0);
+  console.log(`Sum: ${sum}`);
 }
 
 function getButtons(inputs: string[]): Button[] {
@@ -71,7 +54,7 @@ function getButtons(inputs: string[]): Button[] {
       }
     }
 
-    throw new Error("Invalid Input");
+    throw new Error(`Invalid Input for ${i}`);
   });
 }
 

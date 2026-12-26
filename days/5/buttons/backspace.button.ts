@@ -1,4 +1,3 @@
-import { count } from "console";
 import { Button } from "./button.ts";
 
 export class BackspaceButton extends Button {

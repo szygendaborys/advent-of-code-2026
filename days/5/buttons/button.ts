@@ -5,8 +5,6 @@ export abstract class Button {
 
   protected readonly input: string;
 
-  readonly isStarting: boolean = false;
-
   constructor(str: string) {
     const input = str.split("");
 
@@ -18,5 +16,9 @@ export abstract class Button {
 
   get value(): number {
     return Number(this.input);
+  }
+
+  toString() {
+    return this.input;
   }
 }

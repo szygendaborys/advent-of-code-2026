@@ -2,7 +2,7 @@ import { Button } from "./button.ts";
 
 export class DivisionButton extends Button {
   isValid(): boolean {
-    return this.input.includes("*");
+    return this.input.includes("/");
   }
 
   modify(counter: number): number {
@@ -10,6 +10,6 @@ export class DivisionButton extends Button {
     chars.shift();
 
     const value = Number(chars.join(""));
-    return counter / value;
+    return Math.floor(counter / value);
   }
 }
